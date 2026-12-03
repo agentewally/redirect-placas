@@ -1,1 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redireccionando...</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background-color: #f8f9fa; color: #333; text-align: center; }
+        .loader { padding: 20px; }
+    </style>
+</head>
+<body>
+    <div class="loader">
+        <h2>🔄 Redireccionando...</h2>
+        <p>Te estamos llevando al destino en un instante.</p>
+    </div>
+    <script>
+        const baseDeDatosPlacas = {
+  "P00": {
+    "tipo": "instagram",
+    "url": "https://www.instagram.com/elvalents"
+  },
+  "P01": {
+    "tipo": "maps",
+    "url": "https://maps.app.goo.gl/oDQDUop9YbT9ib4E7"
+  },
+  "P02": {
+    "tipo": "maps",
+    "url": "https://maps.app.goo.gl/isYUXT1bcmxtwdGj6"
+  },
+  "P03": {
+    "tipo": "reseña",
+    "url": "https://search.google.com/local/writereview?placeid=ChIJ9Q63Lffj0YUR8OHLlpAjV8M"
+  },
+  "P04": {
+    "tipo": "web",
+    "url": ""
+  },
+  "P05": {
+    "tipo": "web",
+    "url": ""
+  },
+  "P06": {
+    "tipo": "web",
+    "url": ""
+  },
+  "P07": {
+    "tipo": "web",
+    "url": ""
+  },
+  "P08": {
+    "tipo": "web",
+    "url": ""
+  },
+  "P09": {
+    "tipo": "web",
+    "url": ""
+  },
+  "P10": {
+    "tipo": "web",
+    "url": ""
+  },
+  "P11": {
+    "tipo": "web",
+    "url": ""
+  },
+  "P12": {
+    "tipo": "web",
+    "url": ""
+  },
+  "P13": {
+    "tipo": "web",
+    "url": ""
+  },
+  "P14": {
+    "tipo": "web",
+    "url": ""
+  },
+  "P15": {
+    "tipo": "web",
+    "url": ""
+  },
+  "P16": {
+    "tipo": "web",
+    "url": ""
+  },
+  "P17": {
+    "tipo": "web",
+    "url": ""
+  },
+  "P18": {
+    "tipo": "web",
+    "url": ""
+  },
+  "P19": {
+    "tipo": "web",
+    "url": ""
+  },
+  "P20": {
+    "tipo": "web",
+    "url": ""
+  }
+};
+        const params = new URLSearchParams(window.location.search);
+        const idPlaca = params.get('id');
 
+        if (idPlaca && baseDeDatosPlacas[idPlaca]) {
+            const destino = baseDeDatosPlacas[idPlaca];
+            window.location.href = destino.url;
+        } else {
+            document.querySelector('.loader').innerHTML = `
+                <h2>⚠️ Placa no configurada</h2>
+                <p>Esta placa (ID: <strong>${idPlaca || 'Desconocido'}</strong>) aún no tiene un destino asignado.</p>
+            `;
+        }
+    </script>
+</body>
+</html>
