@@ -5,24 +5,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Redireccionando...</title>
     <script>
-        // Base de datos de prueba local vinculada a tus placas (P01 a P20)
-        // Más adelante puedes automatizar esto con tu Google Sheet.
-        const baseDeDatosPlacas = {
-            "P01": { tipo: "whatsapp", url: "https://wa.me/521XXXXXXXXXX?text=¡Hola!%20Quiero%20calificar%20su%20servicio" },
-            "P02": { tipo: "maps", url: "https://maps.app.goo.gl/XXXXXXXXX" },
-            // Puedes agregar más placas aquí siguiendo el mismo formato
-        };
+        // Pega aquí la URL de tu Aplicación Web de Google Apps Script entre las comillas
+        const urlGoogleSheet = "https://script.google.com/macros/s/AKfycbydaZydtQJ0pl721swLS-TbhDYoyNlsZndAZQ-Gpl3W-OT16VWO99Lv6IRn8SaUWkkX/exec";
 
-        window.onload = function() {
+        window.onload = async function() {
             const params = new URLSearchParams(window.location.search);
             const idPlaca = params.get('id');
 
-            if (idPlaca && baseDeDatosPlacas[idPlaca]) {
-                const destino = baseDeDatosPlacas[idPlaca].url;
-                // Redirige automáticamente forzando la apertura de la app correspondiente
-                window.location.replace(destino);
-            } else {
-                document.getElementById("mensaje").innerText = "Placa no configurada o enlace inválido.";
+            if (!idPlaca) {
+                document.getElementById("mensaje").innerText = "ID de placa no especificado.";
+                return;
+            }
+
+            try {
+                const response = await fetch(urlGoogleSheet);
+                const baseDeDatos = await response.json();
+
+                if (baseDeDatos[idPlaca] && baseDeDatos[idPlaca].url) {
+                    const destino = baseDeDatos[idPlaca].url;
+                    window.location.replace(destino);
+                } else {
+                    document.getElementById("mensaje").innerText = "Esta placa aún no tiene un enlace asignado.";
+                }
+            } catch (error) {
+                document.getElementById("mensaje").innerText = "Error al conectar con el servidor.";
             }
         };
     </script>
