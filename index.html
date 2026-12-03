@@ -5,9 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Redireccionando...</title>
     <script>
-        // Pega aquí la URL de tu Aplicación Web de Google Apps Script entre las comillas
-        const urlGoogleSheet = "https://script.google.com/macros/s/AKfycbydaZydtQJ0pl721swLS-TbhDYoyNlsZndAZQ-Gpl3W-OT16VWO99Lv6IRn8SaUWkkX/exec";
-
         window.onload = async function() {
             const params = new URLSearchParams(window.location.search);
             const idPlaca = params.get('id');
@@ -18,7 +15,8 @@
             }
 
             try {
-                const response = await fetch(urlGoogleSheet);
+                // Leemos el archivo estático data.json de forma local e instantánea
+                const response = await fetch('data.json');
                 const baseDeDatos = await response.json();
 
                 if (baseDeDatos[idPlaca] && baseDeDatos[idPlaca].url) {
@@ -34,6 +32,6 @@
     </script>
 </head>
 <body style="font-family: sans-serif; text-align: center; padding-top: 50px;">
-    <h3 id="mensaje">Conectando con el negocio...</h3>
+    <h3 id="mensaje">Redirigiendo...</h3>
 </body>
 </html>
