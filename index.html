@@ -5,35 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Redireccionando...</title>
     <script>
-        // Pega aquí la URL de tu Aplicación Web de Google Apps Script entre las comillas
-        const urlGoogleSheet = "https://script.google.com/macros/s/AKfycbydaZydtQJ0pl721swLS-TbhDYoyNlsZndAZQ-Gpl3W-OT16VWO99Lv6IRn8SaUWkkX/exec";
+        // Diccionario local ultrarrápido (carga instantánea sin llamadas externas)
+        const baseDeDatosPlacas = {
+            "P01": "https://maps.app.goo.gl/oDQDUop9YbT9ib4E7",
+            "P02": "https://wa.me/521XXXXXXXXXX"
+        };
 
-        window.onload = async function() {
+        window.onload = function() {
             const params = new URLSearchParams(window.location.search);
             const idPlaca = params.get('id');
 
-            if (!idPlaca) {
-                document.getElementById("mensaje").innerText = "ID de placa no especificado.";
-                return;
-            }
-
-            try {
-                const response = await fetch(urlGoogleSheet);
-                const baseDeDatos = await response.json();
-
-                if (baseDeDatos[idPlaca] && baseDeDatos[idPlaca].url) {
-                    const destino = baseDeDatos[idPlaca].url;
-                    window.location.replace(destino);
-                } else {
-                    document.getElementById("mensaje").innerText = "Esta placa aún no tiene un enlace asignado.";
-                }
-            } catch (error) {
-                document.getElementById("mensaje").innerText = "Error al conectar con el servidor.";
+            if (idPlaca && baseDeDatosPlacas[idPlaca]) {
+                window.location.replace(baseDeDatosPlacas[idPlaca]);
+            } else {
+                document.getElementById("mensaje").innerText = "Placa no configurada.";
             }
         };
     </script>
 </head>
 <body style="font-family: sans-serif; text-align: center; padding-top: 50px;">
-    <h3 id="mensaje">Conectando con el negocio...</h3>
+    <h3 id="mensaje">Abriendo aplicación...</h3>
 </body>
 </html>
