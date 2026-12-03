@@ -104,7 +104,7 @@
         const params = new URLSearchParams(window.location.search);
         const idPlaca = params.get('id');
 
-        if (idPlaca && baseDeDatosPlacas[idPlaca]) {
+        if (idPlaca && baseDeDatosPlacas[idPlaca] && baseDeDatosPlacas[idPlaca].url) {
             const destino = baseDeDatosPlacas[idPlaca];
             window.location.href = destino.url;
         } else {
