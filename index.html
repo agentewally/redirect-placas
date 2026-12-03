@@ -5,25 +5,35 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Redireccionando...</title>
     <script>
-        // Diccionario local ultrarrápido (carga instantánea sin llamadas externas)
-        const baseDeDatosPlacas = {
-            "P01": "https://maps.app.goo.gl/oDQDUop9YbT9ib4E7",
-            "P02": "https://wa.me/521XXXXXXXXXX"
-        };
+        // Pega aquí la URL de tu Aplicación Web de Google Apps Script entre las comillas
+        const urlGoogleSheet = "PEGAR_AQUÍ_TU_URL_DE_GOOGLE_APPS_SCRIPT";
 
-        window.onload = function() {
+        window.onload = async function() {
             const params = new URLSearchParams(window.location.search);
             const idPlaca = params.get('id');
 
-            if (idPlaca && baseDeDatosPlacas[idPlaca]) {
-                window.location.replace(baseDeDatosPlacas[idPlaca]);
-            } else {
-                document.getElementById("mensaje").innerText = "Placa no configurada.";
+            if (!idPlaca) {
+                document.getElementById("mensaje").innerText = "ID de placa no especificado.";
+                return;
+            }
+
+            try {
+                const response = await fetch(urlGoogleSheet);
+                const baseDeDatos = await response.json();
+
+                if (baseDeDatos[idPlaca] && baseDeDatos[idPlaca].url) {
+                    const destino = baseDeDatos[idPlaca].url;
+                    window.location.replace(destino);
+                } else {
+                    document.getElementById("mensaje").innerText = "Esta placa aún no tiene un enlace asignado.";
+                }
+            } catch (error) {
+                document.getElementById("mensaje").innerText = "Error al conectar con el servidor.";
             }
         };
     </script>
 </head>
 <body style="font-family: sans-serif; text-align: center; padding-top: 50px;">
-    <h3 id="mensaje">Abriendo aplicación...</h3>
+    <h3 id="mensaje">Conectando con el negocio...</h3>
 </body>
 </html>
