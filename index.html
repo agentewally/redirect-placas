@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redireccionando...</title>
+    <script>
+        // Base de datos de prueba local vinculada a tus placas (P01 a P20)
+        // Más adelante puedes automatizar esto con tu Google Sheet.
+        const baseDeDatosPlacas = {
+            "P01": { tipo: "whatsapp", url: "https://wa.me/521XXXXXXXXXX?text=¡Hola!%20Quiero%20calificar%20su%20servicio" },
+            "P02": { tipo: "maps", url: "https://maps.app.goo.gl/XXXXXXXXX" },
+            // Puedes agregar más placas aquí siguiendo el mismo formato
+        };
+
+        window.onload = function() {
+            const params = new URLSearchParams(window.location.search);
+            const idPlaca = params.get('id');
+
+            if (idPlaca && baseDeDatosPlacas[idPlaca]) {
+                const destino = baseDeDatosPlacas[idPlaca].url;
+                // Redirige automáticamente forzando la apertura de la app correspondiente
+                window.location.replace(destino);
+            } else {
+                document.getElementById("mensaje").innerText = "Placa no configurada o enlace inválido.";
+            }
+        };
+    </script>
+</head>
+<body style="font-family: sans-serif; text-align: center; padding-top: 50px;">
+    <h3 id="mensaje">Conectando con el negocio...</h3>
+</body>
+</html>
